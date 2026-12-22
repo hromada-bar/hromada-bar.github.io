@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Як розібрати рішення міської ради: простий шаблон аналітики для мешканців — Громада.Освіта</title>
+    <meta name="description" content="Замість складного канцеляриту — п’ять запитань, ключові цифри та таблиця, які допоможуть зрозуміти суть будь-якого проєкту рішення за 5 хвилин.">
+    <link rel="canonical" href="https://hromada-bar.github.io/articles/how-to-read-city-budget.html">
+
+    <!-- OpenGraph previews for Telegram / Viber / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Громада.Освіта">
+    <meta property="og:title" content="Як розібрати рішення міської ради: простий шаблон аналітики для мешканців — Громада.Освіта">
+    <meta property="og:description" content="Замість складного канцеляриту — п’ять запитань, ключові цифри та таблиця, які допоможуть зрозуміти суть будь-якого проєкту рішення за 5 хвилин.">
+    <meta property="og:url" content="https://hromada-bar.github.io/articles/how-to-read-city-budget.html">
+    <meta property="og:locale" content="uk_UA">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Як розібрати рішення міської ради: простий шаблон аналітики для мешканців — Громада.Освіта">
+    <meta name="twitter:description" content="Замість складного канцеляриту — п’ять запитань, ключові цифри та таблиця, які допоможуть зрозуміти суть будь-якого проєкту рішення за 5 хвилин.">
+
+    <!-- Typography (CSS only, zero third-party JS) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script src="../assets/theme-init.js"></script>
+    <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+    <div id="reading-progress" aria-hidden="true"></div>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../index.html" class="brand" aria-label="Громада.Освіта — на головну">
+                <span class="brand-mark" aria-hidden="true">Г</span>
+                <span class="brand-name">Громада<span class="brand-accent">.Освіта</span></span>
+            </a>
+
+            <nav class="main-nav" aria-label="Головна навігація">
+                <a href="../index.html#osvita">Освіта</a>
+                <a href="../index.html#analityka">Аналітика рішень</a>
+                <a href="../index.html#hromada">Новини громади</a>
+                <a href="../index.html#ukraine">Україна</a>
+                <a href="../about.html">Про проєкт</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" id="theme-toggle" class="icon-btn" aria-label="Перемкнути світлу або темну тему">
+                    <svg class="icon-sun" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <svg class="icon-moon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="mobile-bar">
+            <div class="container mobile-bar-inner">
+                <nav class="mobile-nav" aria-label="Мобільна навігація">
+                    <a href="../index.html#osvita">Освіта</a>
+                    <a href="../index.html#analityka">Аналітика</a>
+                    <a href="../index.html#hromada">Громада</a>
+                    <a href="../index.html#ukraine">Україна</a>
+                    <a href="../about.html">Про нас</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <main class="article-page">
+        <article>
+            <div class="container-read article-topbar">
+                <a href="../index.html" class="back-link">
+                    <span aria-hidden="true">←</span>
+                    <span>Усі матеріали</span>
+                </a>
+                <button type="button" class="btn btn-sm" data-share-url="https://hromada-bar.github.io/articles/how-to-read-city-budget.html">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+                    </svg>
+                    <span>Поділитися</span>
+                </button>
+            </div>
+
+            <header class="container-read article-header">
+                <span class="cat-badge cat-analityka">Аналітика рішень</span>
+                <h1 class="article-title">Як розібрати рішення міської ради: простий шаблон аналітики для мешканців</h1>
+                <p class="article-subtitle">Замість складного канцеляриту — п’ять запитань, ключові цифри та таблиця, які допоможуть зрозуміти суть будь-якого проєкту рішення за 5 хвилин.</p>
+
+                <div class="article-meta">
+                    <div class="author-block">
+                        <div class="author-avatar" aria-hidden="true">Р</div>
+                        <div>
+                            <div class="author-name">Редакція Громада.Освіта</div>
+                            <div class="author-sub">
+                                <time datetime="2026-12-22">22 грудня 2026</time>
+                                <span aria-hidden="true">·</span>
+                                <span>6 хв читання</span>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="doc-badge">Методологія розбору</span>
+                </div>
+            </header>
+
+            <div class="container-wide article-cover-wrap">
+                <div class="article-cover cover-analityka">
+                    <span class="article-cover-text">Аналітика рішень · Гайд</span>
+                </div>
+                <p class="article-cover-caption">Так виглядатимуть аналітичні матеріали з цифрами, таблицями та посиланнями на першоджерела</p>
+            </div>
+
+            <div id="article-content" class="container-read article-body">
+                <p>Офіційні рішення міської ради та виконкому часто займають десятки сторінок юридичного тексту. Без підготовки важко зрозуміти, скільки коштує ініціатива, кого вона стосується і які наслідки матиме для громади.</p><div class="callout-box"><strong>Формат цього розділу:</strong> кожен реальний документ ми перекладаємо зрозумілою мовою — спершу головні цифри та суть, далі таблиця змін, можливі ризики та пряме посилання на офіційне джерело.</div><div class="fact-grid"><div class="fact-card"><div class="fact-value">5 хв</div><div class="fact-label">середній час читання одного стислого розбору рішення</div></div><div class="fact-card"><div class="fact-value">4 блоки</div><div class="fact-label">контекст, фінансування, вигоди/ризики та висновок</div></div><div class="fact-card"><div class="fact-value">100%</div><div class="fact-label">матеріалів містять посилання на першоджерело</div></div></div><h2>П’ять запитань до будь-якого рішення</h2><ol><li><strong>Що саме змінюється?</strong> Нова програма, перерозподіл бюджету, передача майна чи тариф.</li><li><strong>Скільки це коштує?</strong> Загальна сума, джерело коштів (місцевий бюджет, грант, співфінансування) та період витрат.</li><li><strong>Хто відповідальний?</strong> Конкретний відділ, управління або комунальне підприємство.</li><li><strong>Які строки та критерії успіху?</strong> Коли має бути результат і як мешканці зможуть його перевірити.</li><li><strong>Які є ризики або альтернативи?</strong> Чи проводилося обговорення і чи передбачено відкритий звіт.</li></ol><h2>Приклад структури порівняльної таблиці</h2><p>Коли документ передбачає фінансування або зміни в програмі, ми зводимо ключові показники в компактну таблицю — вона зручно гортається навіть зі смартфона:</p><div class="table-wrap"><table><thead><tr><th>Блок рішення</th><th>Що перевіряємо</th><th>Типовий сигнал ризику</th></tr></thead><tbody><tr><td>Бюджет / сума</td><td>Кошторис і розбивка за роками</td><td>Одна загальна цифра без розшифрування статей</td></tr><tr><td>Терміни</td><td>Дати старту, етапів і завершення</td><td>Розмиті формулювання на кшталт «у робочому порядку»</td></tr><tr><td>Очікуваний результат</td><td>Вимірювані показники (кількість, метри, послуги)</td><td>Опис процесу замість конкретного результату</td></tr><tr><td>Звітність</td><td>Публічний графік звітів</td><td>Відсутній обов’язок оприлюднення підсумків</td></tr></tbody></table></div><blockquote>«Прозорість починається не з публікації PDF на сто сторінок, а з можливості кожного мешканця зрозуміти, як ухвалюються рішення за його податки».</blockquote><div class="source-box"><strong>Першоджерела та верифікація:</strong> тут у кожному аналітичному матеріалі розміщуватимуться прямі посилання на офіційний реєстр рішень міської ради, портал відкритих даних або систему Prozorro.</div>
+            </div>
+
+            <div class="container-read article-cta">
+                <div class="cta-card">
+                    <h3>Матеріал був корисним?</h3>
+                    <p>Скопіюйте пряме посилання та поділіться у Telegram, Viber або чаті вашої громади — прев’ю згенерується автоматично.</p>
+                    <div class="cta-actions">
+                        <button type="button" class="btn btn-primary" data-share-url="https://hromada-bar.github.io/articles/how-to-read-city-budget.html">Скопіювати посилання</button>
+                        <a href="../index.html" class="btn">Читати інші матеріали</a>
+                    </div>
+                </div>
+
+                <section class="related-section" aria-label="Читайте також">
+                    <h2 class="related-heading">Читайте також</h2>
+                    <div class="related-grid">
+                    <a href="osbb-guide-2026.html" class="related-card">
+                        <span class="cat-badge cat-osvita">Самоорганізація</span>
+                        <h3 class="related-card-title">Як створити ОСББ: покроковий гайд для мешканців</h3>
+                        <span class="related-card-meta">14 грудня 2026 · 7 хв читання</span>
+                    </a>
+                    <a href="grants-for-communities-2026.html" class="related-card">
+                        <span class="cat-badge cat-osvita">Гранти та бюджети</span>
+                        <h3 class="related-card-title">Де шукати гранти для локальних ініціатив у 2026 році</h3>
+                        <span class="related-card-meta">10 грудня 2026 · 6 хв читання</span>
+                    </a>
+                    </div>
+                </section>
+            </div>
+        </article>
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <strong>Громада.Освіта</strong>
+                <span>© 2026</span>
+            </div>
+            <div class="footer-links">
+                <a href="../index.html#osvita">Освіта</a>
+                <a href="../index.html#analityka">Аналітика</a>
+                <a href="../index.html#hromada">Новини громади</a>
+                <a href="../index.html#ukraine">Україна</a>
+                <a href="../about.html">Про проєкт і безпеку</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="../assets/app.js"></script>
+</body>
+</html>
