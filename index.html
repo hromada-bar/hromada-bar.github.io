@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Громада.Освіта — Знання, аналітика рішень та перевірені новини для розвитку громади</title>
+    <meta name="description" content="Незалежна освітня платформа, аналітика рішень міського управління та перевірені новини громади й України — у зручному форматі для читання без шуму.">
+    <link rel="canonical" href="https://hromada-bar.github.io/">
+
+    <!-- OpenGraph previews for Telegram / Viber / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Громада.Освіта">
+    <meta property="og:title" content="Громада.Освіта — Знання, аналітика рішень та перевірені новини для розвитку громади">
+    <meta property="og:description" content="Незалежна освітня платформа, аналітика рішень міського управління та перевірені новини громади й України — у зручному форматі для читання без шуму.">
+    <meta property="og:url" content="https://hromada-bar.github.io/">
+    <meta property="og:locale" content="uk_UA">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Громада.Освіта — Знання, аналітика рішень та перевірені новини для розвитку громади">
+    <meta name="twitter:description" content="Незалежна освітня платформа, аналітика рішень міського управління та перевірені новини громади й України — у зручному форматі для читання без шуму.">
+
+    <!-- Typography (CSS only, zero third-party JS) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script src="assets/theme-init.js"></script>
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+    <div id="reading-progress" aria-hidden="true"></div>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand" aria-label="Громада.Освіта — на головну">
+                <span class="brand-mark" aria-hidden="true">Г</span>
+                <span class="brand-name">Громада<span class="brand-accent">.Освіта</span></span>
+            </a>
+
+            <nav class="main-nav" aria-label="Головна навігація">
+                <a href="#osvita" data-jump-category="osvita">Освіта</a>
+                <a href="#analityka" data-jump-category="analityka">Аналітика рішень</a>
+                <a href="#hromada" data-jump-category="hromada">Новини громади</a>
+                <a href="#ukraine" data-jump-category="ukraine">Україна</a>
+                <a href="about.html">Про проєкт</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-box">
+                    <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <label for="search-input" class="sr-only">Пошук матеріалів</label>
+                    <input type="search" id="search-input" class="search-input" placeholder="Пошук матеріалів..." autocomplete="off">
+                </div>
+                <button type="button" id="theme-toggle" class="icon-btn" aria-label="Перемкнути світлу або темну тему">
+                    <svg class="icon-sun" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <svg class="icon-moon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="mobile-bar">
+            <div class="container mobile-bar-inner">
+                <nav class="mobile-nav" aria-label="Мобільна навігація">
+                    <a href="#osvita" data-jump-category="osvita">Освіта</a>
+                    <a href="#analityka" data-jump-category="analityka">Аналітика</a>
+                    <a href="#hromada" data-jump-category="hromada">Громада</a>
+                    <a href="#ukraine" data-jump-category="ukraine">Україна</a>
+                    <a href="about.html">Про нас</a>
+                </nav>
+                <label for="search-input-mobile" class="sr-only">Пошук</label>
+                <input type="search" id="search-input-mobile" class="mobile-search-input" placeholder="Пошук..." autocomplete="off">
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        <section class="hero">
+            <span class="hero-badge">Незалежна платформа громади</span>
+            <h1 class="hero-title">Знання, аналітика рішень та перевірені новини — у форматі спокійного читання</h1>
+            <p class="hero-subtitle">Незалежна освітня платформа, аналітика рішень міського управління та перевірені новини громади й України — у зручному форматі для читання без шуму.</p>
+            <div class="hero-pillars" aria-label="Основні напрямки">
+                <span class="pillar-item"><span class="pillar-dot dot-osvita" aria-hidden="true"></span>Освітні гайди</span>
+                <span class="pillar-item"><span class="pillar-dot dot-analityka" aria-hidden="true"></span>Аналітика міського управління</span>
+                <span class="pillar-item"><span class="pillar-dot dot-hromada" aria-hidden="true"></span>Новини громади</span>
+                <span class="pillar-item"><span class="pillar-dot dot-ukraine" aria-hidden="true"></span>Новини України</span>
+            </div>
+        </section>
+
+        <div id="category-filters" class="filters" role="group" aria-label="Фільтр за розділами">
+            <button type="button" class="filter-pill is-active" data-filter-category="all" aria-pressed="true">Усі</button>
+            <button type="button" class="filter-pill" data-filter-category="osvita" aria-pressed="false">Освіта та гайди</button>
+            <button type="button" class="filter-pill" data-filter-category="analityka" aria-pressed="false">Аналітика рішень</button>
+            <button type="button" class="filter-pill" data-filter-category="hromada" aria-pressed="false">Новини громади</button>
+            <button type="button" class="filter-pill" data-filter-category="ukraine" aria-pressed="false">Новини України</button>
+        </div>
+
+        <p id="results-meta" class="results-meta" hidden></p>
+
+        <section id="featured-section" class="featured-section" aria-label="Головний матеріал">
+            <a href="articles/how-to-read-city-budget.html" class="card-featured" data-article-card data-featured="true" data-category="analityka" data-search="Як розібрати рішення міської ради: простий шаблон аналітики для мешканців Замість складного канцеляриту — п’ять запитань, ключові цифри та таблиця, які допоможуть зрозуміти суть будь-якого проєкту рішення за 5 хвилин. Аналітика рішень Редакція Громада.Освіта">
+                <div class="card-cover cover-analityka">
+                    <span class="cover-glyph" aria-hidden="true">А</span><span class="cover-label">Аналітика рішень</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-top">
+                        <span class="cat-badge cat-analityka">Аналітика рішень</span>
+                        <span class="card-readtime">6 хв читання</span>
+                    </div>
+                    <h2 class="card-title">Як розібрати рішення міської ради: простий шаблон аналітики для мешканців</h2>
+                    <p class="card-excerpt">Замість складного канцеляриту — п’ять запитань, ключові цифри та таблиця, які допоможуть зрозуміти суть будь-якого проєкту рішення за 5 хвилин.</p>
+                    <div class="card-footer">
+                        <span class="card-author">Редакція Громада.Освіта</span>
+                        <span>22 грудня 2026</span>
+                    </div>
+                </div>
+            </a>
+        </section>
+
+        <section class="articles-grid" aria-label="Останні публікації">
+            <a href="articles/osbb-guide-2026.html" class="card" data-article-card data-featured="false" data-category="osvita" data-search="Як створити ОСББ: покроковий гайд для мешканців Від першої ініціативної групи до отримання виписки з ЄДР та контролю за власним будинком. Самоорганізація Олена Коваленко">
+                <div class="card-cover cover-osvita">
+                    <span class="cover-glyph" aria-hidden="true">О</span><span class="cover-label">Самоорганізація</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-top">
+                        <span class="cat-badge cat-osvita">Самоорганізація</span>
+                        <span class="card-readtime">7 хв читання</span>
+                    </div>
+                    <h2 class="card-title">Як створити ОСББ: покроковий гайд для мешканців</h2>
+                    <p class="card-excerpt">Від першої ініціативної групи до отримання виписки з ЄДР та контролю за власним будинком.</p>
+                    <div class="card-footer">
+                        <span class="card-author">Олена Коваленко</span>
+                        <span>14 грудня 2026</span>
+                    </div>
+                </div>
+            </a>
+            <a href="articles/grants-for-communities-2026.html" class="card" data-article-card data-featured="false" data-category="osvita" data-search="Де шукати гранти для локальних ініціатив у 2026 році Огляд перевірених напрямків фінансування та практичні поради, як підсилити свою першу заявку. Гранти та бюджети Максим Савчук">
+                <div class="card-cover cover-osvita">
+                    <span class="cover-glyph" aria-hidden="true">О</span><span class="cover-label">Гранти та бюджети</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-top">
+                        <span class="cat-badge cat-osvita">Гранти та бюджети</span>
+                        <span class="card-readtime">6 хв читання</span>
+                    </div>
+                    <h2 class="card-title">Де шукати гранти для локальних ініціатив у 2026 році</h2>
+                    <p class="card-excerpt">Огляд перевірених напрямків фінансування та практичні поради, як підсилити свою першу заявку.</p>
+                    <div class="card-footer">
+                        <span class="card-author">Максим Савчук</span>
+                        <span>10 грудня 2026</span>
+                    </div>
+                </div>
+            </a>
+            <a href="articles/tactical-urbanism-courtyard.html" class="card" data-article-card data-featured="false" data-category="osvita" data-search="Тактичний урбанізм: як змінити подвір’я без великого бюджету Швидкі, недорогі та оборотні рішення, які перетворюють занедбаний двір на комфортний простір для всіх. Урбаністика Ірина Бондар">
+                <div class="card-cover cover-osvita">
+                    <span class="cover-glyph" aria-hidden="true">О</span><span class="cover-label">Урбаністика</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-top">
+                        <span class="cat-badge cat-osvita">Урбаністика</span>
+                        <span class="card-readtime">5 хв читання</span>
+                    </div>
+                    <h2 class="card-title">Тактичний урбанізм: як змінити подвір’я без великого бюджету</h2>
+                    <p class="card-excerpt">Швидкі, недорогі та оборотні рішення, які перетворюють занедбаний двір на комфортний простір для всіх.</p>
+                    <div class="card-footer">
+                        <span class="card-author">Ірина Бондар</span>
+                        <span>5 грудня 2026</span>
+                    </div>
+                </div>
+            </a>
+            <a href="articles/local-news-format.html" class="card" data-article-card data-featured="false" data-category="hromada" data-search="Новини громади: як ми подаватимемо локальні події без інформаційного шуму Короткі факти, дати, підтверджені джерела та зрозумілий вплив на повсякденне життя мешканців. Новини громади Редакція Громада.Освіта">
+                <div class="card-cover cover-hromada">
+                    <span class="cover-glyph" aria-hidden="true">Г</span><span class="cover-label">Новини громади</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-top">
+                        <span class="cat-badge cat-hromada">Новини громади</span>
+                        <span class="card-readtime">3 хв читання</span>
+                    </div>
+                    <h2 class="card-title">Новини громади: як ми подаватимемо локальні події без інформаційного шуму</h2>
+                    <p class="card-excerpt">Короткі факти, дати, підтверджені джерела та зрозумілий вплив на повсякденне життя мешканців.</p>
+                    <div class="card-footer">
+                        <span class="card-author">Редакція Громада.Освіта</span>
+                        <span>20 грудня 2026</span>
+                    </div>
+                </div>
+            </a>
+            <a href="articles/ukraine-policy-digest-format.html" class="card" data-article-card data-featured="false" data-category="ukraine" data-search="Новини України для громад: що саме ми відстежуватимемо Дайджест рішень парламенту, уряду та національних програм, які безпосередньо впливають на міста й громади. Новини України Редакція Громада.Освіта">
+                <div class="card-cover cover-ukraine">
+                    <span class="cover-glyph" aria-hidden="true">У</span><span class="cover-label">Новини України</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-top">
+                        <span class="cat-badge cat-ukraine">Новини України</span>
+                        <span class="card-readtime">3 хв читання</span>
+                    </div>
+                    <h2 class="card-title">Новини України для громад: що саме ми відстежуватимемо</h2>
+                    <p class="card-excerpt">Дайджест рішень парламенту, уряду та національних програм, які безпосередньо впливають на міста й громади.</p>
+                    <div class="card-footer">
+                        <span class="card-author">Редакція Громада.Освіта</span>
+                        <span>18 грудня 2026</span>
+                    </div>
+                </div>
+            </a>
+        </section>
+
+        <section id="empty-state" class="empty-state" hidden>
+            <h2>Матеріалів за вашим запитом не знайдено</h2>
+            <p>Спробуйте інше ключове слово або оберіть категорію «Усі».</p>
+            <button type="button" id="reset-filters" class="btn">Скинути фільтри</button>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <strong>Громада.Освіта</strong>
+                <span>© 2026</span>
+            </div>
+            <div class="footer-links">
+                <a href="index.html#osvita">Освіта</a>
+                <a href="index.html#analityka">Аналітика</a>
+                <a href="index.html#hromada">Новини громади</a>
+                <a href="index.html#ukraine">Україна</a>
+                <a href="about.html">Про проєкт і безпеку</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="assets/app.js"></script>
+</body>
+</html>
