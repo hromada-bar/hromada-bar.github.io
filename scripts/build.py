@@ -14,6 +14,7 @@ Generates clean, cream, Telegraph-style static pages with strict CSP:
 
 from __future__ import annotations
 
+import argparse
 import html
 import json
 from pathlib import Path
@@ -46,7 +47,15 @@ def render_head(
     canonical_url: str,
     prefix: str,
     og_type: str = "website",
+    og_image: str = "",
 ) -> str:
+    twitter_card = "summary_large_image" if og_image else "summary"
+    og_img_tags = ""
+    if og_image:
+        og_img_tags = (
+            f'\n    <meta property="og:image" content="{esc(og_image)}">'
+            f'\n    <meta name="twitter:image" content="{esc(og_image)}">'
+        )
     return f"""<!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -63,8 +72,8 @@ def render_head(
     <meta property="og:title" content="{esc(title)}">
     <meta property="og:description" content="{esc(description)}">
     <meta property="og:url" content="{esc(canonical_url)}">
-    <meta property="og:locale" content="uk_UA">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:locale" content="uk_UA">{og_img_tags}
+    <meta name="twitter:card" content="{twitter_card}">
     <meta name="twitter:title" content="{esc(title)}">
     <meta name="twitter:description" content="{esc(description)}">
 
@@ -328,10 +337,146 @@ def build_sitemap(data: dict, articles: list[dict]) -> str:
 """
 
 
+def build_single_article_index(article: dict, data: dict, cat_map: dict) -> str:
+    site = data["site"]
+    base = site["base_url"].rstrip("/")
+    canonical = f"{base}/"
+    cat_label = cat_map.get(article["category"], {}).get("label", "")
+
+    img_src = article.get("cover_image", "").strip()
+    img_cap = article.get("cover_caption", "").strip()
+    og_image = ""
+    photo_html = ""
+    if img_src:
+        if img_src.startswith("http://") or img_src.startswith("https://"):
+            og_image = img_src
+        else:
+            og_image = f"{base}/{img_src.lstrip('/')}"
+        cap_tag = f"<figcaption>{esc(img_cap)}</figcaption>" if img_cap else ""
+        photo_html = f"""            <figure class="article-photo">
+                <img src="{esc(img_src)}" alt="{esc(img_cap or article['title'])}">
+                {cap_tag}
+            </figure>\n"""
+
+    kicker_html = f'<span class="article-kicker">{esc(cat_label)}</span>' if cat_label else ""
+    head = render_head(
+        site=site,
+        title=f"{article['title']} — {site['full_name']}",
+        description=article["subtitle"],
+        canonical_url=canonical,
+        prefix="",
+        og_type="article",
+        og_image=og_image,
+    )
+
+    return f"""{head}
+<body>
+    <div id="reading-progress" aria-hidden="true"></div>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="site-brand">{esc(site['full_name'])}</a>
+        </div>
+    </header>
+    <main class="container">
+        <article>
+            <header class="article-header">
+                {kicker_html}
+                <h1 class="article-title">{esc(article['title'])}</h1>
+                <p class="article-subtitle">{esc(article['subtitle'])}</p>
+                <div class="article-byline">
+                    <span class="article-author">{esc(article['author'])}</span>
+                    <span class="meta-sep">·</span>
+                    <time datetime="{esc(article.get('iso_date', ''))}">{esc(article['date'])}</time>
+                    <span class="meta-sep">·</span>
+                    <span>{esc(article['read_time'])}</span>
+                </div>
+            </header>
+
+{photo_html}            <div id="article-content" class="article-body">
+                {article['content_html']}
+            </div>
+        </article>
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span class="site-brand">© 2026 {esc(site['full_name'])}</span>
+        </div>
+    </footer>
+    <script src="assets/app.js"></script>
+</body>
+</html>
+"""
+
+
+def build_single_404(data: dict) -> str:
+    site = data["site"]
+    head = render_head(
+        site=site,
+        title=f"Сторінку не знайдено — {site['full_name']}",
+        description="Запитувана сторінка відсутня або переміщена.",
+        canonical_url=f"{site['base_url'].rstrip('/')}/404.html",
+        prefix="/",
+    )
+
+    return f"""{head}
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="site-brand">{esc(site['full_name'])}</a>
+        </div>
+    </header>
+    <main class="container">
+        <header class="canvas-head">
+            <h1 class="canvas-title">Сторінку не знайдено</h1>
+            <p class="canvas-desc">Можливо, посилання застаріло або в адресі сталася помилка.</p>
+            <a href="/" class="notfound-link">Читати матеріал</a>
+        </header>
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span class="site-brand">© 2026 {esc(site['full_name'])}</span>
+        </div>
+    </footer>
+</body>
+</html>
+"""
+
+
+def build_single_sitemap(data: dict) -> str:
+    base = data["site"]["base_url"].rstrip("/")
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{esc(base)}/</loc></url>
+</urlset>
+"""
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Build Голос Барчан static site")
+    parser.add_argument(
+        "--single",
+        metavar="ARTICLE_ID",
+        help="Build single-article launch mode with the specified article at index.html",
+    )
+    args = parser.parse_args()
+
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     categories = data["categories"]
     cat_map = {c["id"]: c for c in categories}
+
+    if args.single:
+        matches = [a for a in data["articles"] if a["id"] == args.single]
+        if not matches:
+            raise SystemExit(f"Article id not found: {args.single}")
+        article = matches[0]
+        (ROOT / "index.html").write_text(
+            build_single_article_index(article, data, cat_map),
+            encoding="utf-8",
+        )
+        (ROOT / "404.html").write_text(build_single_404(data), encoding="utf-8")
+        (ROOT / "sitemap.xml").write_text(build_single_sitemap(data), encoding="utf-8")
+        print(f"Built single-article mode for '{article['id']}' (index.html, 404.html, sitemap.xml).")
+        return
 
     # Sort all articles chronologically (newest first)
     articles = sorted(
